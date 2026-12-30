@@ -266,56 +266,79 @@
   .of-head h3 span{color:var(--faint);font-size:13.5px;font-weight:500}
   .of-head .tabs{margin:0 0 0 auto}
   .of-head .tab{min-height:36px;padding:5px 13px;font-size:13.5px}
-  .fpbox{border:1px solid var(--line);border-radius:12px;background:#0a0716;padding:10px;overflow:hidden}
-  .fp-grid{display:grid;gap:3px}
-  .fp-corner,.fp-chead,.fp-price,.fp-cell,.fp-delta{border-radius:6px;padding:6px 4px;text-align:center;
-    font-family:"Archivo",sans-serif;font-size:13.5px;line-height:1.35;min-width:0}
-  .fp-cell.has{font-weight:700;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.55)}
-  .fp-price.cur{background:var(--gold);color:#2a1c02;font-weight:800}
-  .fp-vol{background:#100b20;border:1px solid var(--line);color:var(--muted);font-weight:700}
-  .hm-press{margin-top:9px}
-  .hm-press .bar{display:flex;height:14px;border-radius:7px;overflow:hidden;background:rgba(255,255,255,.05)}
-  .hm-press .bar i{display:block;height:100%}
-  .hm-press .bar .b{background:linear-gradient(90deg,rgba(47,191,113,.55),var(--green))}
-  .hm-press .bar .a{background:linear-gradient(90deg,var(--red),rgba(230,46,61,.55))}
-  .hm-press .lab{display:flex;justify-content:space-between;font-family:"Archivo",sans-serif;font-size:12px;margin-top:4px}
-  .hm-press .lab .b{color:var(--green)} .hm-press .lab .a{color:#ff8b96}
-  .fp-corner{color:var(--faint);font-family:"Hind Siliguri",sans-serif;font-size:11.5px;align-self:center}
-  .fp-chead{background:#171129;border:1px solid var(--line)}
-  .fp-chead b{display:block;font-size:13px}
-  .fp-chead small{color:var(--muted);font-size:11.5px}
-  .fp-chead .up{color:var(--green)} .fp-chead .down{color:#ff8b96}
-  .fp-price{color:var(--gold2);font-weight:700;background:rgba(245,197,66,.06);align-self:stretch;
-    display:flex;align-items:center;justify-content:center}
-  .fp-cell{background:rgba(255,255,255,.03);color:var(--muted);white-space:nowrap;overflow:hidden}
-  .fp-cell.has{color:var(--ink)}
-  .fp-cell.imb{font-weight:800;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
-  .fp-cell.poc{box-shadow:inset 0 0 0 2px var(--gold);font-weight:800}
-  .fp-cell.poc.imb{box-shadow:inset 0 0 0 2px var(--gold),inset 0 0 0 4px rgba(255,255,255,.35)}
-  .fp-delta{background:#171129;border:1px solid var(--line);font-weight:800}
-  .fp-delta.pos{color:var(--green)} .fp-delta.neg{color:#ff8b96}
-  .fp-dlab{color:var(--faint);font-size:11.5px;display:flex;align-items:center;justify-content:center}
+  .fpbox{border:1px solid var(--line);border-radius:12px;background:#07050f;padding:10px;
+    overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+  .fp-scrollhint{display:none;color:var(--faint);font-size:12.5px;margin:6px 0 0;text-align:center}
+  .fp-grid{display:grid;gap:3px;min-width:840px}
+  .fp-corner,.fp-chead,.fp-price,.fp-cell,.fp-delta{border-radius:6px;padding:7px 5px;text-align:center;
+    font-family:"Archivo",sans-serif;font-size:15px;line-height:1.3;min-width:0}
+  .fp-corner{color:var(--faint);font-family:"Hind Siliguri",sans-serif;font-size:12px;align-self:center}
+  .fp-chead{background:#171129;border:1px solid var(--line);grid-column:span 2;padding:7px 4px}
+  .fp-chead b{display:block;font-size:15.5px;letter-spacing:.03em}
+  .fp-chead small{color:var(--ink);font-size:13px;font-weight:700}
+  .fp-chead .up{color:#3ddc84} .fp-chead .down{color:#ff5c6c}
+  .fp-price{color:var(--gold2);font-weight:800;font-size:14.5px;background:rgba(245,197,66,.07);
+    align-self:stretch;display:flex;align-items:center;justify-content:center;white-space:nowrap}
+  .fp-price.cur{background:var(--gold);color:#2a1c02;box-shadow:0 0 0 2px var(--gold2)}
+  /* candle shape column beside each footprint column (Vela style) */
+  .fp-candle{position:relative;border-radius:6px;background:rgba(255,255,255,.025);min-height:34px}
+  .fp-candle.currow{background:rgba(245,197,66,.14)}
+  .fp-candle i{position:absolute;left:50%;transform:translateX(-50%);display:block;border-radius:2px}
+  .fp-candle .wick{width:3px}
+  .fp-candle .body{width:15px;border:1px solid rgba(0,0,0,.35)}
+  .fp-candle.up .wick{background:#3ddc84} .fp-candle.up .body{background:#22c55e}
+  .fp-candle.down .wick{background:#ff5c6c} .fp-candle.down .body{background:#e62e3d}
+  .fp-cell{position:relative;background:rgba(255,255,255,.03);color:var(--faint);white-space:nowrap;
+    overflow:hidden;display:flex;align-items:center;justify-content:center;min-height:34px}
+  .fp-cell.has{color:#fff;font-weight:800;text-shadow:0 1px 3px rgba(0,0,0,.65);letter-spacing:.01em}
+  .fp-cell .bid{color:#ffb3ba} .fp-cell .ask{color:#a7f3c9}
+  .fp-cell .x{color:rgba(255,255,255,.75);font-weight:600;margin:0 3px;font-size:13px}
+  .fp-cell.buy .ask{color:#fff} .fp-cell.sell .bid{color:#fff}
+  .fp-cell.imb-buy{box-shadow:inset 0 0 0 2px #3ddc84,inset 0 0 14px rgba(61,220,132,.35)}
+  .fp-cell.imb-sell{box-shadow:inset 0 0 0 2px #ff5c6c,inset 0 0 14px rgba(255,92,108,.35)}
+  .fp-cell.poc{box-shadow:inset 0 0 0 3px var(--gold)}
+  .fp-cell.poc.imb-buy{box-shadow:inset 0 0 0 3px var(--gold),inset 0 0 0 5px #3ddc84}
+  .fp-cell.poc.imb-sell{box-shadow:inset 0 0 0 3px var(--gold),inset 0 0 0 5px #ff5c6c}
+  .fp-cell .poctag{position:absolute;top:1px;right:2px;font-size:8.5px;font-weight:800;letter-spacing:.08em;
+    color:#2a1c02;background:var(--gold);border-radius:3px;padding:0 4px;line-height:1.5;text-shadow:none}
+  .fp-cell.currow{outline:2px solid rgba(245,197,66,.85);outline-offset:-2px}
+  .fp-delta{background:#171129;border:1px solid var(--line);font-weight:800;font-size:16.5px;grid-column:span 2}
+  .fp-delta.pos{color:#3ddc84} .fp-delta.neg{color:#ff5c6c}
+  .fp-vol{background:#100b20;color:var(--muted);font-size:15px}
+  .fp-dlab{color:var(--muted);font-size:12.5px;font-weight:700;display:flex;align-items:center;justify-content:center}
   .of-empty{color:var(--muted);text-align:center;padding:34px 14px;margin:0}
-  .of-legend{color:var(--muted);font-size:13.5px;margin:10px 0 0;line-height:1.65}
-  .of-legend .sw{display:inline-block;width:11px;height:11px;border-radius:3px;margin:0 4px 0 10px;vertical-align:-1px}
+  .of-legend{color:var(--muted);font-size:14px;margin:10px 0 0;line-height:1.7}
+  .of-legend .sw{display:inline-block;width:12px;height:12px;border-radius:3px;margin:0 4px 0 10px;vertical-align:-1px}
   .of-legend .sw:first-child{margin-left:0}
-  .sw.g{background:rgba(47,191,113,.65)} .sw.r{background:rgba(230,46,61,.65)}
+  .sw.g{background:rgba(34,197,94,.8)} .sw.r{background:rgba(230,46,61,.8)}
   .sw.p{background:transparent;box-shadow:inset 0 0 0 2px var(--gold)}
-  .hmbox{border:1px solid var(--line);border-radius:12px;background:#0a0716;padding:10px}
-  .hm-row{display:grid;grid-template-columns:74px 1fr 66px;gap:8px;align-items:center;padding:2.5px 4px;border-radius:6px}
-  .hm-row .hp{font-family:"Archivo",sans-serif;font-size:12.5px;font-weight:700}
-  .hm-row.ask .hp{color:#ff8b96} .hm-row.bid .hp{color:var(--green)}
-  .hm-bar{height:18px;border-radius:4px;background:rgba(255,255,255,.04);overflow:hidden}
+  .sw.imb{background:transparent;box-shadow:inset 0 0 0 2px #3ddc84}
+  .hmbox{border:1px solid var(--line);border-radius:12px;background:#07050f;padding:10px}
+  .hm-row{display:grid;grid-template-columns:96px 1fr 72px;gap:8px;align-items:center;padding:3px 5px;border-radius:6px}
+  .hm-row .hp{font-family:"Archivo",sans-serif;font-size:13.5px;font-weight:800;white-space:nowrap}
+  .hm-row.ask .hp{color:#ff8b96} .hm-row.bid .hp{color:#3ddc84}
+  .hm-bar{height:20px;border-radius:4px;background:rgba(255,255,255,.04);overflow:hidden}
   .hm-bar i{display:block;height:100%;border-radius:4px}
-  .hm-row.ask .hm-bar i{background:linear-gradient(90deg,rgba(230,46,61,.25),rgba(230,46,61,.9))}
-  .hm-row.bid .hm-bar i{background:linear-gradient(90deg,rgba(47,191,113,.25),rgba(47,191,113,.9))}
-  .hm-row .hq{font-family:"Archivo",sans-serif;font-size:12px;color:var(--muted);text-align:right;white-space:nowrap}
-  .hm-row.wall{background:rgba(245,197,66,.09);box-shadow:inset 0 0 0 1px rgba(245,197,66,.55)}
-  .hm-wall{font-family:"Archivo",sans-serif;font-size:9.5px;font-weight:800;letter-spacing:.1em;color:#2a1c02;
-    background:var(--gold);border-radius:4px;padding:1px 5px;margin-left:5px;vertical-align:1px}
+  .hm-row.ask .hm-bar i{background:linear-gradient(90deg,rgba(230,46,61,.3),#e62e3d)}
+  .hm-row.bid .hm-bar i{background:linear-gradient(90deg,rgba(34,197,94,.3),#22c55e)}
+  .hm-row .hq{font-family:"Archivo",sans-serif;font-size:13px;font-weight:700;color:var(--ink);text-align:right;white-space:nowrap}
+  .hm-row.wall{background:rgba(245,197,66,.13);box-shadow:inset 0 0 0 2px var(--gold)}
+  .hm-row.wall .hp{color:var(--gold2)}
+  .hm-wall{font-family:"Archivo",sans-serif;font-size:10px;font-weight:800;letter-spacing:.08em;color:#2a1c02;
+    background:var(--gold);border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:1px}
   .hm-mid{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:1px dashed var(--line2);
-    border-bottom:1px dashed var(--line2);padding:6px 4px;margin:5px 0;font-family:"Archivo",sans-serif;font-size:12.5px}
+    border-bottom:1px dashed var(--line2);padding:7px 5px;margin:5px 0;font-family:"Archivo",sans-serif;font-size:13.5px}
   .hm-mid b{color:var(--gold2)} .hm-mid span{color:var(--faint)}
+  .hm-press{margin-top:12px}
+  .hm-press .ptitle{font-family:"Archivo",sans-serif;font-size:11.5px;font-weight:800;letter-spacing:.12em;
+    color:var(--muted);margin:0 0 5px}
+  .hm-press .bar{display:flex;height:26px;border-radius:8px;overflow:hidden;background:rgba(255,255,255,.05)}
+  .hm-press .bar i{display:flex;align-items:center;height:100%;font-style:normal;font-family:"Archivo",sans-serif;
+    font-size:12.5px;font-weight:800;color:#fff;white-space:nowrap;overflow:hidden}
+  .hm-press .bar .b{background:linear-gradient(90deg,#15803d,#22c55e);justify-content:flex-start;padding-left:9px}
+  .hm-press .bar .a{background:linear-gradient(90deg,#e62e3d,#991b1b);justify-content:flex-end;padding-right:9px}
+  .hm-press .lab{display:flex;justify-content:space-between;font-family:"Archivo",sans-serif;font-size:12.5px;margin-top:5px}
+  .hm-press .lab .b{color:#3ddc84} .hm-press .lab .a{color:#ff8b96}
 
   /* ---- referral access ---- */
   .access-strip{display:flex;gap:12px;align-items:center;flex-wrap:wrap;border:1px solid var(--gold);
@@ -370,6 +393,10 @@
   .gatemsg.ok{color:var(--green)} .gatemsg.err{color:#ff8b96}
   .gate .public-note{margin:15px 0 0;color:var(--muted);font-size:14.5px}
   .gate .public-note b{color:var(--gold2)}
+  .gate .static-note{margin:12px 0 0;border:1px solid var(--line2);border-radius:10px;background:#0a0716;
+    padding:11px 14px;color:var(--muted);font-size:13.5px;line-height:1.6}
+  .gate .static-note b{color:var(--gold2)}
+  .gatecard .btn[disabled]{opacity:.55;cursor:not-allowed}
   .unlocked-note{display:none;border:1px solid rgba(47,191,113,.55);background:rgba(47,191,113,.10);
     border-radius:10px;padding:11px 15px;margin:0 0 14px;font-size:14.5px}
   .unlocked-note.show{display:block}
@@ -404,9 +431,10 @@
     .chartbar .fsbtn{margin-left:0}
     .afp{grid-template-columns:1fr}
     .simout{grid-template-columns:1fr 1fr}
-    .fp-corner,.fp-chead,.fp-price,.fp-cell,.fp-delta{font-size:10.5px;padding:4px 2px}
-    .fp-chead b{font-size:11.5px}.fp-chead small{font-size:10px}
-    .hm-row{grid-template-columns:64px 1fr 58px}
+    .fp-grid{min-width:780px}
+    .fp-cell,.fp-delta{font-size:15px}
+    .fp-scrollhint{display:block}
+    .hm-row{grid-template-columns:88px 1fr 64px}
   }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}.livepill i{animation:none}
@@ -525,7 +553,7 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><circle cx="12" cy="16" r="1.4" fill="currentColor" stroke="none"/></svg>
       </div>
       <h3>Footprint + Heatmap এখন লক করা</h3>
-      <p>আমাদের referral দিয়ে account খুলে <b>account number</b> পাঠালে আমরা যাচাই করে আপনাকে একটা <b>access code</b> দেব। সেই code বসালেই এখানে Footprint আর Heatmap <b>live</b> খুলে যাবে।</p>
+      <p>আমাদের referral দিয়ে account খুলে <b>account number</b> পাঠালে আমরা যাচাই করে আপনাকে আপনার নিজের আলাদা <b>access code</b> দেব। সেই code বসালেই এখানে Footprint আর Heatmap <b>live</b> খুলে যাবে। প্রত্যেকের code আলাদা — কারো access বন্ধ করা হলে তার code আর কাজ করবে না, আবার চালু করলে আগের code-ই আবার চলবে।</p>
       <div class="gategrid">
         <div class="gatecard">
           <h4>১ · Account number পাঠান</h4>
@@ -544,17 +572,18 @@
         </div>
         <div class="gatecard">
           <h4>২ · Access code বসান</h4>
-          <p>Account number যাচাইয়ের পর আমরা যে access code দেব, সেটা এখানে বসান। Code ঠিক হলেই Footprint আর Heatmap live চালু হয়ে যাবে।</p>
+          <p>Account number যাচাইয়ের পর আমরা যে access code দেব, সেটা এখানে বসান। Code ঠিক হলেই Footprint আর Heatmap live চালু হয়ে যাবে, আর এই browser session-এ খোলা থাকবে। Code-এর মেয়াদ শেষ হলে বা access বন্ধ করা হলে পরের বার page খুললেই আবার লক হয়ে যাবে।</p>
           <label for="ofCode">Access code</label>
-          <input id="ofCode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="যেমন TB-XXXX-0000">
+          <input id="ofCode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="যেমন TB-XXXX-0000-XXXX">
           <button class="btn gold" id="ofUnlock" type="button">🔓 Live Footprint + Heatmap খুলুন</button>
           <p class="gatemsg" id="ofCodeMsg" role="status"></p>
           <p style="margin:4px 0 0">এখনো account খোলেননি? <a href="#referral" style="color:var(--gold);font-weight:700">আগে referral link দিয়ে account খুলুন ↓</a></p>
         </div>
       </div>
       <p class="public-note"><b>বাকি সব public:</b> live chart, economic news, risk calculator, ভিডিও — এগুলো দেখতে কোনো account বা code লাগবে না। শুধু Footprint আর Heatmap-ই referral member-দের জন্য।</p>
+      <p class="static-note"><b>সতর্কতা:</b> এটা একটা static website — এখানে কোনো server login নেই। তাই এই access code ব্যবস্থা শক্ত server-ভিত্তিক login নয়; code কারো হাতে গেলে সে ঢুকতে পারবে, যতক্ষণ না সেই code বন্ধ করা হচ্ছে। নিজের code কারো সঙ্গে share করবেন না। আসল শক্ত login ব্যবস্থা লাগলে server লাগবে।</p>
     </div>
-    <p class="unlocked-note" id="ofUnlockedNote"><b>✓ Access খোলা হয়েছে</b> — Footprint আর Heatmap এখন live। এই page বন্ধ করে আবার এলে codeটা আরেকবার বসাতে হবে, তাই codeটা নিজের কাছে রেখে দিন, কারো সঙ্গে share করবেন না।</p>
+    <p class="unlocked-note" id="ofUnlockedNote"><b>✓ Access খোলা হয়েছে</b> <span id="ofUnlockedWho"></span>— Footprint আর Heatmap এখন live। এই browser session-এ খোলা থাকবে; code-এর মেয়াদ শেষ হলে বা access বন্ধ করা হলে পরের page load-এই আবার লক হয়ে যাবে। Codeটা নিজের কাছে রাখুন, কারো সঙ্গে share করবেন না।</p>
 
     <div class="of-live" id="ofLive">
     <div class="tabs" id="ofSymTabs" aria-label="Footprint ও heatmap-এর symbol বাছুন">
@@ -571,7 +600,7 @@
     <div class="ofgrid">
       <div>
         <div class="of-head">
-          <h3>Footprint <span>· প্রতি ঘরে bid × ask volume</span></h3>
+          <h3>Footprint <span>· candle-এর পাশে প্রতি দামে bid × ask volume</span></h3>
           <div class="tabs" id="ofTfTabs" aria-label="Footprint candle-এর সময় বাছুন">
             <button class="tab on" type="button" data-oftf="60000">1m</button>
             <button class="tab" type="button" data-oftf="300000">5m</button>
@@ -581,12 +610,15 @@
         <div class="fpbox" id="fpBox" aria-label="লাইভ footprint chart">
           <p class="of-empty">Footprint তৈরি হচ্ছে — live trade জমছে…</p>
         </div>
+        <p class="fp-scrollhint">← ডানে-বাঁয়ে টেনে আগের candleগুলো দেখুন →</p>
         <p class="of-legend">
-          <span class="sw g"></span>সবুজ ঘর = buyer বেশি (ask-এ কিনেছে)
-          <span class="sw r"></span>লাল ঘর = seller বেশি (bid-এ বেচেছে)
-          <span class="sw p"></span>সোনালি ঘর = POC, ওই candle-এ সবচেয়ে বেশি trade হওয়া দাম।
-          সাদা কিনারা = imbalance (একদিক অন্যদিকের অন্তত ৩ গুণ)। বাঁদিকে সোনালি দাম = এখনকার দাম। ওপরের ঘরে candle সবুজ/লাল আর কত নড়ল তা দেখায়। নিচের <b>Delta</b> ধনাত্মক (+) মানে candle-এ buyer-এর জোর বেশি, ঋণাত্মক (−) মানে seller-এর; তার নিচে মোট volume।
-          আগের কিছু trade টেনে এনে তারপর live stream-এ জমতে থাকে, তাই বড় timeframe-এ শুরুর candleগুলো আংশিক থাকতে পারে — সময় গেলে পুরোটা পাবেন।
+          প্রতিটি candle-এর বাঁপাশে আসল <b>candle-এর আকার</b> (মোটা অংশ = body, সরু রেখা = wick) — সবুজ candle ওপরে, লাল candle নিচে বন্ধ হয়েছে। পাশের ঘরে বড় সংখ্যায় <b>bid × ask</b>: বাঁদিকের সংখ্যা seller (bid-এ বেচেছে), ডানদিকের সংখ্যা buyer (ask-এ কিনেছে)।
+          <span class="sw g"></span>সবুজ ঘর = buyer বেশি
+          <span class="sw r"></span>লাল ঘর = seller বেশি — রঙ যত উজ্জ্বল, ওই দামে volume তত বেশি।
+          <span class="sw p"></span><b>POC</b> লেখা সোনালি ঘর = ওই candle-এ সবচেয়ে বেশি trade হওয়া দাম।
+          <span class="sw imb"></span>উজ্জ্বল কিনারা = <b>imbalance</b> (একদিক অন্যদিকের অন্তত ৩ গুণ — সবুজ কিনারা buyer-এর, লাল কিনারা seller-এর জোর)।
+          সোনালি দামের সারি = <b>এখনকার দাম</b>। নিচের <b>Delta</b> চিহ্নসহ: <b>+</b> মানে candle-এ buyer-এর জোর বেশি, <b>−</b> মানে seller-এর; তার নিচে মোট volume।
+          আগের কিছু trade টেনে এনে তারপর live stream-এ জমতে থাকে, তাই বড় timeframe-এ শুরুর candleগুলো আংশিক থাকতে পারে — সময় গেলে পুরোটা পাবেন। Gold-এর ক্ষেত্রে PAXG proxy — broker-এর Gold দামের সঙ্গে ফারাক থাকতে পারে।
         </p>
       </div>
       <div>
@@ -599,7 +631,7 @@
         <p class="of-legend">
           <span class="sw r"></span>ওপরে লাল = sell order (ask)
           <span class="sw g"></span>নিচে সবুজ = buy order (bid)।
-          বার যত লম্বা আর উজ্জ্বল, ওই দামে তত বেশি order বসে আছে। <b>WALL</b> লেখা দামে অস্বাভাবিক বড় order — দাম সেখানে আটকাতে পারে, আবার wall সরে গেলে দ্রুত পারও হতে পারে। প্রতি ৫ সেকেন্ডে update হয়।
+          বার যত লম্বা আর উজ্জ্বল, ওই দামে তত বেশি order বসে আছে। <b>WALL</b> লেখা সোনালি সারিতে অস্বাভাবিক বড় order — দাম সেখানে আটকাতে পারে, আবার wall সরে গেলে দ্রুত পারও হতে পারে। নিচের <b>BUY/SELL pressure</b> বার দেখায় কাছের দামগুলোতে buy order আর sell order-এর মোট অনুপাত। প্রতি ৫ সেকেন্ডে update হয়।
         </p>
       </div>
     </div>
@@ -1350,7 +1382,7 @@
   var updatedEl=document.getElementById("ofUpdated"), retryBtn=document.getElementById("ofRetry");
   var sym="BTCUSDT", label="Bitcoin (BTCUSDT)", tf=60000;
   var trades=[], seenIds={}, ws=null, token=0, depthTimer=null, renderTimer=null, lastPrice=null, gotData=false;
-  var seedFromId=null, seedOldestT=null, seedCount=0, seeding=false;
+  var seedFromId=null, seedOldestT=null, seedCount=0, seeding=false, fpAutoScroll=true;
 
   function pad(n){ return (n<10?"0":"")+n; }
   function riyadhClock(ms){
@@ -1399,9 +1431,29 @@
     if(trades.length>30000) trades.splice(0,trades.length-30000);
   }
 
+  function candleShape(c,bp,bucket,isCur){
+    /* one row-slice of the candle: wick line + body block, Vela style */
+    if(c.open===null) return '<div class="fp-candle'+(isCur?" currow":"")+'"></div>';
+    var up=c.close>=c.open;
+    var rowTop=bp+bucket, rowBot=bp;
+    var html='<div class="fp-candle '+(up?"up":"down")+(isCur?" currow":"")+'">';
+    var wTop=Math.min(c.high,rowTop), wBot=Math.max(c.low,rowBot);
+    if(wTop>wBot){
+      var wt=(rowTop-wTop)/bucket*100, wh=(wTop-wBot)/bucket*100;
+      html+='<i class="wick" style="top:'+wt.toFixed(1)+'%;height:'+Math.max(wh,4).toFixed(1)+'%"></i>';
+    }
+    var bTop=Math.min(Math.max(c.open,c.close),rowTop);
+    var bBot=Math.max(Math.min(c.open,c.close),rowBot);
+    if(bTop>=bBot && Math.max(c.open,c.close)>=rowBot && Math.min(c.open,c.close)<=rowTop){
+      var bt=(rowTop-bTop)/bucket*100, bh=(bTop-bBot)/bucket*100;
+      if(bh<9){ bt=Math.max(0,Math.min(91,bt-(9-bh)/2)); bh=9; }
+      html+='<i class="body" style="top:'+bt.toFixed(1)+'%;height:'+bh.toFixed(1)+'%"></i>';
+    }
+    return html+"</div>";
+  }
   function renderFootprint(){
     prune();
-    var nCols=window.innerWidth<680?4:5;
+    var nCols=5;
     var nowStart=Math.floor(Date.now()/tf)*tf;
     var starts=[];
     for(var i=nCols-1;i>=0;i--) starts.push(nowStart-i*tf);
@@ -1419,12 +1471,14 @@
     var bucket=niceBucket((lastPrice||maxP)/10000);
     while((maxP-minP)/bucket>17) bucket*=2;
     var candles={};
-    starts.forEach(function(s){ candles[s]={start:s,open:null,close:null,cells:{},delta:0,vol:0,poc:null,pocVol:0}; });
+    starts.forEach(function(s){ candles[s]={start:s,open:null,close:null,high:null,low:null,cells:{},delta:0,vol:0,poc:null,pocVol:0}; });
     winTrades.forEach(function(t){
       var s=Math.floor(t.T/tf)*tf, c=candles[s];
       if(!c) return;
-      if(c.open===null) c.open=t.p;
+      if(c.open===null){ c.open=t.p; c.high=t.p; c.low=t.p; }
       c.close=t.p;
+      if(t.p>c.high) c.high=t.p;
+      if(t.p<c.low) c.low=t.p;
       var bp=Math.floor(t.p/bucket)*bucket;
       var cell=c.cells[bp]||(c.cells[bp]={bid:0,ask:0});
       if(t.m){ cell.bid+=t.q; c.delta-=t.q; } else { cell.ask+=t.q; c.delta+=t.q; }
@@ -1442,41 +1496,47 @@
     var topRow=Math.floor(maxP/bucket)*bucket, botRow=Math.floor(minP/bucket)*bucket;
     var rows=[];
     for(var r=topRow;r>=botRow-1e-9 && rows.length<20;r-=bucket) rows.push(Math.round(r/bucket)*bucket);
-    var priceCol=window.innerWidth<680?"52px":"68px";
-    var html='<div class="fp-grid" style="grid-template-columns:'+priceCol+' repeat('+nCols+',1fr)">';
+    var html='<div class="fp-grid" style="grid-template-columns:84px repeat('+nCols+',28px 1fr)">';
     html+='<div class="fp-corner">দাম ↓<br>সময় →</div>';
     starts.forEach(function(s){
       var c=candles[s];
       var up=c.open!==null&&c.close>=c.open;
       var arrow=c.open===null?"":(up?'<span class="up">▲</span>':'<span class="down">▼</span>');
       var chg=c.open===null?"":(" "+(up?"+":"−")+fmtPrice(Math.abs(c.close-c.open),bucket));
-      var tint=c.open===null?"":(' style="background:'+(up?"rgba(47,191,113,.16)":"rgba(230,46,61,.16)")+'"');
+      var tint=c.open===null?"":(' style="background:'+(up?"rgba(34,197,94,.18)":"rgba(230,46,61,.18)")+'"');
       html+='<div class="fp-chead"'+tint+'><b>'+riyadhClock(s).slice(0,5)+'</b><small>'
         +(c.close===null?"—":fmtPrice(c.close,bucket))+" "+arrow+chg+"</small></div>";
     });
     rows.forEach(function(bp){
       var isCur=lastPrice!==null&&lastPrice>=bp&&lastPrice<bp+bucket;
-      html+='<div class="fp-price'+(isCur?" cur":"")+'">'+fmtPrice(bp,bucket)+"</div>";
+      html+='<div class="fp-price'+(isCur?" cur":"")+'">'+fmtPrice(bp,bucket)+(isCur?" ◀":"")+"</div>";
       starts.forEach(function(s){
         var c=candles[s], cell=c.cells[bp];
-        if(!cell){ html+='<div class="fp-cell">·</div>'; return; }
+        html+=candleShape(c,bp,bucket,isCur);
+        if(!cell){ html+='<div class="fp-cell'+(isCur?" currow":"")+'">·</div>'; return; }
         var tot=cell.bid+cell.ask;
-        var alpha=maxCell?0.14+0.72*Math.sqrt(tot/maxCell):0.16;
-        var bg=cell.ask>=cell.bid
-          ?"rgba(47,191,113,"+alpha.toFixed(2)+")"
+        var alpha=maxCell?0.16+0.74*Math.sqrt(tot/maxCell):0.18;
+        var buyDom=cell.ask>=cell.bid;
+        var bg=buyDom
+          ?"rgba(34,197,94,"+alpha.toFixed(2)+")"
           :"rgba(230,46,61,"+alpha.toFixed(2)+")";
-        var imb=(cell.bid>0&&cell.ask>=3*cell.bid)||(cell.ask>0&&cell.bid>=3*cell.ask);
-        var cls="fp-cell has"+(imb?" imb":"")+(c.poc===bp?" poc":"");
-        html+='<div class="'+cls+'" style="background:'+bg+'" title="bid '+fmtQty(cell.bid)+" × ask "+fmtQty(cell.ask)+'">'
-          +fmtQty(cell.bid)+"×"+fmtQty(cell.ask)+"</div>";
+        var imbBuy=cell.bid>0&&cell.ask>=3*cell.bid;
+        var imbSell=cell.ask>0&&cell.bid>=3*cell.ask;
+        var isPoc=c.poc===bp;
+        var cls="fp-cell has "+(buyDom?"buy":"sell")
+          +(imbBuy?" imb-buy":"")+(imbSell?" imb-sell":"")
+          +(isPoc?" poc":"")+(isCur?" currow":"");
+        html+='<div class="'+cls+'" style="background:'+bg+'" title="bid '+fmtQty(cell.bid)+" × ask "+fmtQty(cell.ask)+(isPoc?" · POC":"")+'">'
+          +'<span class="bid">'+fmtQty(cell.bid)+'</span><span class="x">×</span><span class="ask">'+fmtQty(cell.ask)+"</span>"
+          +(isPoc?'<span class="poctag">POC</span>':"")+"</div>";
       });
     });
     html+='<div class="fp-dlab">Delta</div>';
     starts.forEach(function(s){
       var c=candles[s];
       var cls=c.delta>0?"pos":(c.delta<0?"neg":"");
-      var bg=c.vol?(' style="background:'+(c.delta>=0?"rgba(47,191,113,.18)":"rgba(230,46,61,.18)")+'"'):"";
-      html+='<div class="fp-delta '+cls+'"'+bg+'>'+(c.vol?(c.delta>0?"+":(c.delta<0?"−":""))+fmtQty(Math.abs(c.delta)):"—")+"</div>";
+      var bg=c.vol?(' style="background:'+(c.delta>=0?"rgba(34,197,94,.20)":"rgba(230,46,61,.20)")+'"'):"";
+      html+='<div class="fp-delta '+cls+'"'+bg+'>'+(c.vol?(c.delta>0?"+":(c.delta<0?"−":"±"))+fmtQty(Math.abs(c.delta)):"—")+"</div>";
     });
     html+='<div class="fp-dlab">মোট vol</div>';
     starts.forEach(function(s){
@@ -1485,6 +1545,7 @@
     });
     html+="</div>";
     fpBox.innerHTML=html;
+    if(fpAutoScroll){ fpBox.scrollLeft=fpBox.scrollWidth; fpAutoScroll=false; }
   }
 
   function median(arr){
@@ -1531,10 +1592,11 @@
     var askTot=askRows.reduce(function(t,x){return t+x[1];},0);
     if(bidTot+askTot>0){
       var bidPct=Math.round(bidTot/(bidTot+askTot)*100);
-      html+='<div class="hm-press"><div class="bar"><i class="b" style="width:'+bidPct+'%"></i>'
-        +'<i class="a" style="width:'+(100-bidPct)+'%"></i></div>'
-        +'<div class="lab"><span class="b">BUY order '+bidPct+'%</span>'
-        +'<span class="a">SELL order '+(100-bidPct)+'%</span></div></div>';
+      html+='<div class="hm-press"><p class="ptitle">BUY / SELL PRESSURE · কাছের দামে বসে থাকা order</p>'
+        +'<div class="bar"><i class="b" style="width:'+bidPct+'%">'+(bidPct>=18?"BUY "+bidPct+"%":"")+"</i>"
+        +'<i class="a" style="width:'+(100-bidPct)+'%">'+(100-bidPct>=18?"SELL "+(100-bidPct)+"%":"")+"</i></div>"
+        +'<div class="lab"><span class="b">BUY order '+bidPct+'% · মোট '+fmtQty(bidTot)+'</span>'
+        +'<span class="a">SELL order '+(100-bidPct)+'% · মোট '+fmtQty(askTot)+"</span></div></div>";
     }
     hmBox.innerHTML=html;
   }
@@ -1616,7 +1678,7 @@
   function init(){
     token++;
     var myToken=token;
-    trades=[]; seenIds={}; lastPrice=null; gotData=false;
+    trades=[]; seenIds={}; lastPrice=null; gotData=false; fpAutoScroll=true;
     seedFromId=null; seedOldestT=null; seedCount=0; seeding=false;
     priceEl.textContent="—";
     setStatus("","CONNECTING");
@@ -1645,6 +1707,7 @@
       document.querySelectorAll("#ofTfTabs .tab").forEach(function(b){b.classList.remove("on");});
       btn.classList.add("on");
       tf=+btn.getAttribute("data-oftf");
+      fpAutoScroll=true;
       renderFootprint();
       fetchSeed(token);
     });
@@ -1664,9 +1727,21 @@
   }
   /* ---- footprint/heatmap referral access gate ----
      Public: everything else on the page. Locked: footprint + heatmap live data
-     (not even fetched) until the access code given after account-number
-     verification is entered. Unlock lasts for this page session only. */
-  var CODE_HASH="74000e7ecbab5b9356f61306360abb5b1ef5299217f2637ffc0720a5279c6274";
+     (not even fetched) until a per-person access code is entered.
+     Static site: this is NOT a strong server login. Only SHA-256 hashes of
+     codes live here, never the plain codes. To give access, add one entry
+     {label, hash, expires} below and republish; to deny access, remove that
+     person's entry and republish — their next page load is locked again
+     (the session copy is re-checked against this list on every load).
+     Session restore stores the entered code itself (sessionStorage only,
+     gone when the tab closes) and re-hashes it on load — never the
+     published hash, so copying a hash out of the source proves nothing.
+     expires: "YYYY-MM-DD" (access ends after that day) or null = no expiry. */
+  var ACCESS_CODES=[
+    {label:"Shamim (owner)",hash:"74000e7ecbab5b9356f61306360abb5b1ef5299217f2637ffc0720a5279c6274",expires:null}
+  ];
+  var SS_KEY="tb_of_access_code", SS_FAIL="tb_of_fail", SS_LOCK="tb_of_lock_until";
+  var MAX_FAILS=5, LOCK_MS=60000;
   var gate=document.getElementById("ofGate"), live=document.getElementById("ofLive");
   var note=document.getElementById("ofUnlockedNote");
   var codeInput=document.getElementById("ofCode"), unlockBtn=document.getElementById("ofUnlock");
@@ -1678,6 +1753,9 @@
     el.textContent=text;
     el.className="gatemsg "+(ok?"ok":"err");
   }
+  function ssGet(k){ try{ return sessionStorage.getItem(k); }catch(e){ return null; } }
+  function ssSet(k,v){ try{ sessionStorage.setItem(k,v); }catch(e){} }
+  function ssDel(k){ try{ sessionStorage.removeItem(k); }catch(e){} }
   function sha256Hex(text){
     var data=new TextEncoder().encode(text);
     return crypto.subtle.digest("SHA-256",data).then(function(buf){
@@ -1686,7 +1764,74 @@
       }).join("");
     });
   }
+  function findEntry(hash){
+    for(var i=0;i<ACCESS_CODES.length;i++){
+      if(ACCESS_CODES[i].hash===hash) return ACCESS_CODES[i];
+    }
+    return null;
+  }
+  function isExpired(entry){
+    if(!entry.expires) return false;
+    return Date.now()>new Date(entry.expires+"T23:59:59").getTime();
+  }
+  function unlock(entry,scroll){
+    gate.style.display="none";
+    live.classList.add("unlocked");
+    if(note){
+      note.classList.add("show");
+      var who=document.getElementById("ofUnlockedWho");
+      if(who&&entry&&entry.label) who.textContent="("+entry.label+") ";
+    }
+    ssDel(SS_FAIL); ssDel(SS_LOCK);
+    startOrderFlow();
+    if(scroll) document.getElementById("orderflow").scrollIntoView({block:"start"});
+  }
+  /* session restore: re-hash the stored code and re-validate it against
+     the CURRENT list, so a removed/expired code locks again on the next
+     page load. The published hash itself is never accepted as proof. */
+  (function restore(){
+    var saved=ssGet(SS_KEY);
+    if(!saved||!window.crypto||!crypto.subtle) return;
+    sha256Hex(saved).then(function(hash){
+      var entry=findEntry(hash);
+      if(entry&&!isExpired(entry)){ unlock(entry,false); }
+      else{ ssDel(SS_KEY); }
+    }).catch(function(){ ssDel(SS_KEY); });
+  })();
+
+  var lockTimer=null;
+  function lockRemaining(){
+    var until=+ssGet(SS_LOCK)||0;
+    return Math.max(0,until-Date.now());
+  }
+  function showLockout(){
+    var left=lockRemaining();
+    if(left<=0){
+      unlockBtn.disabled=false; codeInput.disabled=false;
+      if(lockTimer){ clearInterval(lockTimer); lockTimer=null; }
+      setMsg(codeMsg,"এবার আবার code বসাতে পারবেন।",true);
+      return;
+    }
+    unlockBtn.disabled=true; codeInput.disabled=true;
+    setMsg(codeMsg,"বারবার ভুল code দেওয়া হয়েছে — নিরাপত্তার জন্য "+Math.ceil(left/1000)
+      +" সেকেন্ড অপেক্ষা করুন, তারপর আবার চেষ্টা করুন।",false);
+    if(!lockTimer) lockTimer=setInterval(showLockout,500);
+  }
+  if(lockRemaining()>0) showLockout();
+
+  function registerFail(){
+    var fails=(+ssGet(SS_FAIL)||0)+1;
+    if(fails>=MAX_FAILS){
+      ssSet(SS_FAIL,"0");
+      ssSet(SS_LOCK,String(Date.now()+LOCK_MS));
+      showLockout();
+      return true;
+    }
+    ssSet(SS_FAIL,String(fails));
+    return false;
+  }
   function tryUnlock(){
+    if(lockRemaining()>0){ showLockout(); return; }
     var code=codeInput.value.replace(/\s+/g,"").toUpperCase();
     if(!code){
       setMsg(codeMsg,"Access codeটা বসান — account number পাঠানোর পর আমরা code দেব।",false);
@@ -1700,15 +1845,22 @@
     unlockBtn.disabled=true;
     sha256Hex(code).then(function(hash){
       unlockBtn.disabled=false;
-      if(hash===CODE_HASH){
-        gate.style.display="none";
-        live.classList.add("unlocked");
-        if(note) note.classList.add("show");
-        startOrderFlow();
-        document.getElementById("orderflow").scrollIntoView({block:"start"});
+      var entry=findEntry(hash);
+      if(entry&&!isExpired(entry)){
+        ssSet(SS_KEY,code);
+        unlock(entry,true);
+      }else if(entry&&isExpired(entry)){
+        ssDel(SS_KEY);
+        if(!registerFail())
+          setMsg(codeMsg,"এই code-এর মেয়াদ শেষ হয়ে গেছে। Access আবার চালু করতে Facebook page-এ জানান।",false);
       }else{
-        setMsg(codeMsg,"Codeটা মিলছে না। ঠিকমতো লিখেছেন কিনা দেখুন — code না পেয়ে থাকলে আগে account number পাঠান।",false);
-        codeInput.select();
+        var left=MAX_FAILS-((+ssGet(SS_FAIL)||0)+1);
+        if(!registerFail()){
+          setMsg(codeMsg,"Codeটা মিলছে না — হয় ভুল লেখা হয়েছে, নয়তো এই code-এর access বন্ধ করা হয়েছে।"
+            +(left>0?" আর "+left+" বার ভুল হলে কিছুক্ষণ অপেক্ষা করতে হবে।":"")
+            +" Code না পেয়ে থাকলে আগে account number পাঠান।",false);
+          codeInput.select();
+        }
       }
     }).catch(function(){
       unlockBtn.disabled=false;
