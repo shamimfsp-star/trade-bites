@@ -572,7 +572,7 @@
         </div>
         <div class="gatecard">
           <h4>২ · Access code বসান</h4>
-          <p>Account number যাচাইয়ের পর আমরা যে access code দেব, সেটা এখানে বসান। Code ঠিক হলেই Footprint আর Heatmap live চালু হয়ে যাবে, আর এই browser session-এ খোলা থাকবে। Code-এর মেয়াদ শেষ হলে বা access বন্ধ করা হলে পরের বার page খুললেই আবার লক হয়ে যাবে।</p>
+          <p>Account number যাচাইয়ের পর আমরা যে access code দেব, সেটা এখানে বসান। Code ঠিক হলেই Footprint আর Heatmap live চালু হয়ে যাবে, আর এই device-এ codeটা মনে থাকবে — page reload বা browser বন্ধ করে আবার খুললেও বারবার code দিতে হবে না। শুধু code-এর মেয়াদ শেষ হলে বা access বন্ধ করা হলে আবার code চাইবে।</p>
           <label for="ofCode">Access code</label>
           <input id="ofCode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="যেমন TB-XXXX-0000-XXXX">
           <button class="btn gold" id="ofUnlock" type="button">🔓 Live Footprint + Heatmap খুলুন</button>
@@ -583,7 +583,7 @@
       <p class="public-note"><b>বাকি সব public:</b> live chart, economic news, risk calculator, ভিডিও — এগুলো দেখতে কোনো account বা code লাগবে না। শুধু Footprint আর Heatmap-ই referral member-দের জন্য।</p>
       <p class="static-note"><b>সতর্কতা:</b> এটা একটা static website — এখানে কোনো server login নেই। তাই এই access code ব্যবস্থা শক্ত server-ভিত্তিক login নয়; code কারো হাতে গেলে সে ঢুকতে পারবে, যতক্ষণ না সেই code বন্ধ করা হচ্ছে। নিজের code কারো সঙ্গে share করবেন না। আসল শক্ত login ব্যবস্থা লাগলে server লাগবে।</p>
     </div>
-    <p class="unlocked-note" id="ofUnlockedNote"><b>✓ Access খোলা হয়েছে</b> <span id="ofUnlockedWho"></span>— Footprint আর Heatmap এখন live। এই browser session-এ খোলা থাকবে; code-এর মেয়াদ শেষ হলে বা access বন্ধ করা হলে পরের page load-এই আবার লক হয়ে যাবে। Codeটা নিজের কাছে রাখুন, কারো সঙ্গে share করবেন না।</p>
+    <p class="unlocked-note" id="ofUnlockedNote"><b>✓ Access খোলা হয়েছে</b> <span id="ofUnlockedWho"></span>— Footprint আর Heatmap এখন live। এই device-এ access মনে থাকবে, বারবার code দিতে হবে না; শুধু code-এর মেয়াদ শেষ হলে বা access বন্ধ করা হলে পরের page load-এ আবার code চাইবে। Codeটা নিজের কাছে রাখুন, কারো সঙ্গে share করবেন না।</p>
 
     <div class="of-live" id="ofLive">
     <div class="tabs" id="ofSymTabs" aria-label="Footprint ও heatmap-এর symbol বাছুন">
@@ -618,7 +618,7 @@
           <span class="sw p"></span><b>POC</b> লেখা সোনালি ঘর = ওই candle-এ সবচেয়ে বেশি trade হওয়া দাম।
           <span class="sw imb"></span>উজ্জ্বল কিনারা = <b>imbalance</b> (একদিক অন্যদিকের অন্তত ৩ গুণ — সবুজ কিনারা buyer-এর, লাল কিনারা seller-এর জোর)।
           সোনালি দামের সারি = <b>এখনকার দাম</b>। নিচের <b>Delta</b> চিহ্নসহ: <b>+</b> মানে candle-এ buyer-এর জোর বেশি, <b>−</b> মানে seller-এর; তার নিচে মোট volume।
-          আগের কিছু trade টেনে এনে তারপর live stream-এ জমতে থাকে, তাই বড় timeframe-এ শুরুর candleগুলো আংশিক থাকতে পারে — সময় গেলে পুরোটা পাবেন। Gold-এর ক্ষেত্রে PAXG proxy — broker-এর Gold দামের সঙ্গে ফারাক থাকতে পারে।
+          খুললেই Binance-এর আগের trade টেনে এনে দেখানো সব candle ভরে দেওয়া হয় (15m-এ প্রায় ৭৫–৯০ মিনিটের history), তারপর live stream-এ জমতে থাকে। Gold-এর ক্ষেত্রে PAXG proxy — broker-এর Gold দামের সঙ্গে ফারাক থাকতে পারে।
         </p>
       </div>
       <div>
@@ -1381,8 +1381,11 @@
   var statusEl=document.getElementById("ofStatus"), priceEl=document.getElementById("ofPrice");
   var updatedEl=document.getElementById("ofUpdated"), retryBtn=document.getElementById("ofRetry");
   var sym="BTCUSDT", label="Bitcoin (BTCUSDT)", tf=60000;
-  var trades=[], seenIds={}, ws=null, token=0, depthTimer=null, renderTimer=null, lastPrice=null, gotData=false;
-  var seedFromId=null, seedOldestT=null, seedCount=0, seeding=false, fpAutoScroll=true;
+  var trades=[], seenIds={}, ws=null, token=0, depthTimer=null, renderTimer=null, lastPrice=null, lastTradeT=0, gotData=false;
+  /* history backfill state: seedFromId/seedOldestT = oldest aggTrade id/time
+     fetched contiguously from the newest trade backwards; seedRate = trades
+     per ms (wave sizing); seedingFor = token of the running backfill (0=none) */
+  var seedFromId=null, seedOldestT=null, seedBatches=0, seedRate=0, seedingFor=0, fpAutoScroll=true;
 
   function pad(n){ return (n<10?"0":"")+n; }
   function riyadhClock(ms){
@@ -1415,6 +1418,10 @@
     retryBtn.classList.toggle("show",kind==="err");
   }
   function markUpdated(){
+    if(seedingFor===token&&seedOldestT!==null&&seedOldestT>seedTarget()){
+      updatedEl.textContent=label+" · আগের candle-এর history আসছে…";
+      return;
+    }
     updatedEl.textContent=label+" · শেষ update Riyadh "+riyadhClock(Date.now());
   }
   function addTrade(t){
@@ -1423,12 +1430,23 @@
       seenIds[t.a]=1;
     }
     trades.push(t);
-    lastPrice=t.p;
+    /* backfill batches are older than the live stream: only the newest
+       trade may move the displayed price, never an older backfilled one */
+    if(t.T>=lastTradeT){ lastTradeT=t.T; lastPrice=t.p; }
   }
+  /* cap must hold a full 15m backfill (75-90 min, ~55-65k BTC aggTrades,
+     more in a busy market) plus live trades on top */
+  var MAX_TRADES=180000;
   function prune(){
     var cutoff=Date.now()-Math.max(tf*9,900000*9);
-    while(trades.length && trades[0].T<cutoff) trades.shift();
-    if(trades.length>30000) trades.splice(0,trades.length-30000);
+    var drop=0;
+    while(drop<trades.length&&trades[drop].T<cutoff) drop++;
+    if(trades.length-drop>MAX_TRADES) drop=trades.length-MAX_TRADES;
+    if(drop>0){
+      var removed=trades.splice(0,drop);
+      for(var i=0;i<removed.length;i++)
+        if(removed[i].a!=null) delete seenIds[removed[i].a];
+    }
   }
 
   function candleShape(c,bp,bucket,isCur){
@@ -1649,37 +1667,100 @@
       setTimeout(function(){ if(myToken===token) connectWS(myToken); },4000);
     };
   }
-  function fetchSeed(myToken){
-    if(seeding||seedCount>=12) return;
-    if(seedOldestT!==null&&seedOldestT<=Date.now()-tf*6) return;
-    seeding=true;
+  /* Oldest moment the footprint must cover: one candle before the oldest
+     shown candle (5 shown), so 15m backfills 75-90 minutes of aggTrades
+     (~55-65k on BTC), 5m 25-30 min, 1m 5-6 min. Switching to a bigger
+     timeframe calls fetchSeed again and the loop continues further back;
+     switching mid-backfill just moves the target, the loop re-reads tf. */
+  function seedTarget(){ return Math.floor(Date.now()/tf)*tf-5*tf; }
+  function ingest(list){
+    list.forEach(function(d){ addTrade({a:d.a,p:+d.p,q:+d.q,T:d.T,m:d.m}); });
+    if(list.length>1){
+      var span=list[list.length-1].T-list[0].T;
+      if(span>0) seedRate=list.length/span; /* trades per ms, for wave sizing */
+    }
+  }
+  function sortTrades(){ trades.sort(function(a,b){ return a.T-b.T||a.a-b.a; }); }
+  function fetchBatch(fromId,attempt){
     var url=REST+"aggTrades?symbol="+sym+"&limit=1000"
-      +(seedFromId!==null&&seedFromId>1000?"&fromId="+(seedFromId-1000):"");
-    fetchJSON(url).then(function(list){
-      seeding=false;
-      if(myToken!==token||!list.length) return;
-      list.forEach(function(d){ addTrade({a:d.a,p:+d.p,q:+d.q,T:d.T,m:d.m}); });
-      trades.sort(function(a,b){return a.T-b.T;});
-      seedFromId=list[0].a; seedOldestT=list[0].T; seedCount++;
-      gotData=true;
-      setStatus("live","LIVE");
-      renderFootprint();
-      if(lastPrice!==null) priceEl.textContent=fmtPrice(lastPrice,null);
-      markUpdated();
-      fetchSeed(myToken);
-    }).catch(function(){
-      seeding=false;
-      if(myToken!==token||gotData) return;
-      setStatus("err","DATA আসছে না");
-      updatedEl.textContent="Binance data এখন পাওয়া যাচ্ছে না — internet দেখে আবার চেষ্টা করুন।";
-      fpBox.innerHTML='<p class="of-empty">Footprint-এর data এখন আসছে না।</p>';
+      +(fromId!==null?"&fromId="+fromId:"");
+    return fetchJSON(url).catch(function(e){
+      if(attempt>=2) throw e;
+      return new Promise(function(res){ setTimeout(res,600*(attempt+1)); })
+        .then(function(){ return fetchBatch(fromId,attempt+1); });
     });
+  }
+  function fetchSeed(myToken){
+    if(seedingFor===myToken) return;
+    if(seedOldestT!==null&&seedOldestT<=seedTarget()) return;
+    seedingFor=myToken;
+    backfill(myToken);
+  }
+  async function backfill(myToken){
+    var noProgress=0;
+    try{
+      if(seedFromId===null){
+        var first=await fetchBatch(null,0);
+        if(myToken!==token||!first.length) return;
+        ingest(first); sortTrades();
+        seedFromId=first[0].a; seedOldestT=first[0].T; seedBatches++;
+        gotData=true; setStatus("live","LIVE");
+        renderFootprint();
+        if(lastPrice!==null) priceEl.textContent=fmtPrice(lastPrice,null);
+        markUpdated();
+      }
+      while(myToken===token&&seedOldestT>seedTarget()&&seedBatches<220){
+        /* parallel wave of fromId blocks below the frontier, sized from the
+           observed trade rate so we fetch roughly what is still missing */
+        var need=seedRate>0?Math.ceil((seedOldestT-seedTarget())*seedRate*1.15/1000):4;
+        var wave=Math.max(1,Math.min(10,need,220-seedBatches));
+        var fromIds=[];
+        for(var k=1;k<=wave;k++){
+          var fid=seedFromId-k*1000;
+          if(fid<1) break;
+          fromIds.push(fid);
+        }
+        if(!fromIds.length){ seedOldestT=0; break; }
+        var lists=await Promise.all(fromIds.map(function(fid){
+          return fetchBatch(fid,0).catch(function(){ return null; });
+        }));
+        if(myToken!==token) return;
+        lists.forEach(function(list){ if(list&&list.length) ingest(list); });
+        var progressed=false;
+        for(var i=0;i<lists.length;i++){
+          var list=lists[i];
+          if(!list||!list.length) break; /* gap: frontier stops here, retried next wave */
+          seedFromId=list[0].a; seedOldestT=list[0].T; seedBatches++;
+          progressed=true;
+          if(list.length<1000){ seedOldestT=0; break; } /* start of history */
+        }
+        /* blocks below a gap were ingested too (deduped when re-fetched);
+           sort so candle open/close and prune see chronological order */
+        sortTrades();
+        gotData=true; setStatus("live","LIVE");
+        renderFootprint();
+        if(lastPrice!==null) priceEl.textContent=fmtPrice(lastPrice,null);
+        markUpdated();
+        if(progressed){ noProgress=0; }
+        else if(++noProgress>=3) break; /* Binance unreachable: keep partial data, tf switch/retry resumes */
+        else await new Promise(function(res){ setTimeout(res,1500); });
+      }
+    }catch(e){
+      if(myToken===token&&!gotData){
+        setStatus("err","DATA আসছে না");
+        updatedEl.textContent="Binance data এখন পাওয়া যাচ্ছে না — internet দেখে আবার চেষ্টা করুন।";
+        fpBox.innerHTML='<p class="of-empty">Footprint-এর data এখন আসছে না।</p>';
+      }
+    }finally{
+      if(seedingFor===myToken) seedingFor=0;
+      if(myToken===token&&gotData) markUpdated();
+    }
   }
   function init(){
     token++;
     var myToken=token;
-    trades=[]; seenIds={}; lastPrice=null; gotData=false; fpAutoScroll=true;
-    seedFromId=null; seedOldestT=null; seedCount=0; seeding=false;
+    trades=[]; seenIds={}; lastPrice=null; lastTradeT=0; gotData=false; fpAutoScroll=true;
+    seedFromId=null; seedOldestT=null; seedBatches=0; seedRate=0; seedingFor=0;
     priceEl.textContent="—";
     setStatus("","CONNECTING");
     updatedEl.textContent=label+" · Binance থেকে live data আসছে…";
@@ -1732,15 +1813,16 @@
      codes live here, never the plain codes. To give access, add one entry
      {label, hash, expires} below and republish; to deny access, remove that
      person's entry and republish — their next page load is locked again
-     (the session copy is re-checked against this list on every load).
-     Session restore stores the entered code itself (sessionStorage only,
-     gone when the tab closes) and re-hashes it on load — never the
-     published hash, so copying a hash out of the source proves nothing.
+     (the remembered copy is re-checked against this list on every load).
+     Remembering stores the entered code itself in localStorage on that
+     device, so reload/browser restart does not ask again; it is re-hashed
+     on load and deleted if denied/expired — never the published hash, so
+     copying a hash out of the source proves nothing.
      expires: "YYYY-MM-DD" (access ends after that day) or null = no expiry. */
   var ACCESS_CODES=[
     {label:"Shamim (owner)",hash:"74000e7ecbab5b9356f61306360abb5b1ef5299217f2637ffc0720a5279c6274",expires:null}
   ];
-  var SS_KEY="tb_of_access_code", SS_FAIL="tb_of_fail", SS_LOCK="tb_of_lock_until";
+  var LS_KEY="tb_of_access_code", SS_KEY="tb_of_access_code", SS_FAIL="tb_of_fail", SS_LOCK="tb_of_lock_until";
   var MAX_FAILS=5, LOCK_MS=60000;
   var gate=document.getElementById("ofGate"), live=document.getElementById("ofLive");
   var note=document.getElementById("ofUnlockedNote");
@@ -1756,6 +1838,9 @@
   function ssGet(k){ try{ return sessionStorage.getItem(k); }catch(e){ return null; } }
   function ssSet(k,v){ try{ sessionStorage.setItem(k,v); }catch(e){} }
   function ssDel(k){ try{ sessionStorage.removeItem(k); }catch(e){} }
+  function lsGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+  function lsSet(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+  function lsDel(k){ try{ localStorage.removeItem(k); }catch(e){} }
   function sha256Hex(text){
     var data=new TextEncoder().encode(text);
     return crypto.subtle.digest("SHA-256",data).then(function(buf){
@@ -1786,17 +1871,22 @@
     startOrderFlow();
     if(scroll) document.getElementById("orderflow").scrollIntoView({block:"start"});
   }
-  /* session restore: re-hash the stored code and re-validate it against
-     the CURRENT list, so a removed/expired code locks again on the next
-     page load. The published hash itself is never accepted as proof. */
+  /* remembered-code restore: re-hash the code saved on this device and
+     re-validate it against the CURRENT list on every load, so a removed
+     (denied) or expired code is deleted here and the gate shows again —
+     otherwise auto-unlock, no re-typing after reload/browser restart.
+     A code saved by the older session-only version migrates to localStorage.
+     The published hash itself is never accepted as proof. */
   (function restore(){
-    var saved=ssGet(SS_KEY);
+    var saved=lsGet(LS_KEY)||ssGet(SS_KEY);
     if(!saved||!window.crypto||!crypto.subtle) return;
     sha256Hex(saved).then(function(hash){
       var entry=findEntry(hash);
-      if(entry&&!isExpired(entry)){ unlock(entry,false); }
-      else{ ssDel(SS_KEY); }
-    }).catch(function(){ ssDel(SS_KEY); });
+      if(entry&&!isExpired(entry)){
+        lsSet(LS_KEY,saved); ssDel(SS_KEY);
+        unlock(entry,false);
+      }else{ lsDel(LS_KEY); ssDel(SS_KEY); }
+    }).catch(function(){ lsDel(LS_KEY); ssDel(SS_KEY); });
   })();
 
   var lockTimer=null;
@@ -1847,10 +1937,10 @@
       unlockBtn.disabled=false;
       var entry=findEntry(hash);
       if(entry&&!isExpired(entry)){
-        ssSet(SS_KEY,code);
+        lsSet(LS_KEY,code); ssDel(SS_KEY);
         unlock(entry,true);
       }else if(entry&&isExpired(entry)){
-        ssDel(SS_KEY);
+        lsDel(LS_KEY); ssDel(SS_KEY);
         if(!registerFail())
           setMsg(codeMsg,"এই code-এর মেয়াদ শেষ হয়ে গেছে। Access আবার চালু করতে Facebook page-এ জানান।",false);
       }else{
