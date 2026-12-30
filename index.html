@@ -196,6 +196,9 @@
   .pack .days{color:var(--muted);margin:0;font-size:14.5px}
 
   .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  @media (max-width:980px){ .grid4{grid-template-columns:repeat(2,1fr)} }
+  @media (max-width:680px){ .grid4{grid-template-columns:1fr} }
   .tile{border:1px solid var(--line);border-radius:12px;background:#0d0919;padding:20px;text-decoration:none;display:block}
   .tile .tag{display:inline-block;font-size:12.5px;font-weight:700;color:#0d2016;background:var(--green);
     border-radius:999px;padding:2px 11px;margin-bottom:11px}
@@ -854,7 +857,13 @@
     <p class="kicker">LEARN <span class="dim">· নতুনদের জন্য</span></p>
     <h2 class="sec" id="learn-h">শেখা শুরু করুন এখান থেকে</h2>
     <p class="sub">প্রতিদিন ছোট ভিডিও Facebook, Instagram আর YouTube-এ।</p>
-    <div class="grid3">
+    <div class="grid4">
+      <a class="tile" href="https://youtube.com/shorts/Y3NtXEXvYWs" target="_blank" rel="noopener">
+        <span class="tag red">Shorts · নতুন</span>
+        <h3>বড় টাকা Gold-এ কোন দিকে? COT report যা বলল</h3>
+        <p>সাপ্তাহিক COT report দেখে বড় প্রতিষ্ঠানগুলো Gold-এ কোন দিকে position নিয়েছে — সহজ বাংলায়।</p>
+        <span class="watch">YouTube-এ দেখুন →</span>
+      </a>
       <a class="tile" href="https://youtu.be/cKYiXw-_p88" target="_blank" rel="noopener">
         <span class="tag red">Long Video</span>
         <h3>Trading কিভাবে শুরু করব?</h3>
@@ -873,6 +882,18 @@
         <p>Candle, Support–Resistance, Buy/Sell — একদম গোড়া থেকে।</p>
         <span class="watch">সব ভিডিও দেখুন →</span>
       </a>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="setup-h">
+    <p class="kicker">DEMO TEST <span class="dim">· setup যাচাই চলছে</span></p>
+    <h2 class="sec" id="setup-h">Demo-তে পরীক্ষা চলছে যে setup</h2>
+    <p class="sub">প্রতিটা setup আগে demo account-এ forward test করা হয় — ফল ভালো হোক বা খারাপ, সেটাই হিসাব। এটা real trade-এর signal নয়।</p>
+    <div class="tile">
+      <span class="tag">P04 · Demo Test</span>
+      <h3>P04 BTC First-Hour</h3>
+      <p>সকাল ১১টা–১২টার (Riyadh সময়) BTC candle বড় হলে ১২টায় সেই দিকে entry, SL উল্টো প্রান্তে, target 1.5R।</p>
+      <p style="margin-top:8px">Candle বড় না হলে সেদিন NO TRADE — জোর করে entry নয়।</p>
     </div>
   </section>
 
