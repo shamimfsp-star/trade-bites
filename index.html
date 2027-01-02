@@ -574,7 +574,7 @@
           <h4>২ · Access code বসান</h4>
           <p>Account number যাচাইয়ের পর আমরা যে access code দেব, সেটা এখানে বসান। Code ঠিক হলেই Footprint আর Heatmap live চালু হয়ে যাবে, আর এই device-এ codeটা মনে থাকবে — page reload বা browser বন্ধ করে আবার খুললেও বারবার code দিতে হবে না। শুধু code-এর মেয়াদ শেষ হলে বা access বন্ধ করা হলে আবার code চাইবে।</p>
           <label for="ofCode">Access code</label>
-          <input id="ofCode" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="যেমন TB-XXXX-0000-XXXX">
+          <input id="ofCode" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="যেমন TB-XXXX-0000-XXXX">
           <button class="btn gold" id="ofUnlock" type="button">🔓 Live Footprint + Heatmap খুলুন</button>
           <p class="gatemsg" id="ofCodeMsg" role="status"></p>
           <p style="margin:4px 0 0">এখনো account খোলেননি? <a href="#referral" style="color:var(--gold);font-weight:700">আগে referral link দিয়ে account খুলুন ↓</a></p>
@@ -1953,9 +1953,14 @@
       return;
     }
     unlockBtn.disabled=true;
-    sha256Hex(code).then(function(hash){
+    /* case-insensitive: exact-as-typed, UPPER and lower forms all checked,
+       so capital or small letters in the code both unlock */
+    var rawCode=codeInput.value.replace(/\s+/g,"");
+    Promise.all([sha256Hex(code),sha256Hex(rawCode),sha256Hex(rawCode.toLowerCase())])
+    .then(function(hashes){
       unlockBtn.disabled=false;
-      var entry=findEntry(hash);
+      var entry=null;
+      for(var hi=0;hi<hashes.length&&!entry;hi++) entry=findEntry(hashes[hi]);
       if(entry&&!isExpired(entry)){
         lsSet(LS_KEY,code); ssDel(SS_KEY);
         unlock(entry,true);
